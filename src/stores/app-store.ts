@@ -24,6 +24,7 @@ interface AppState {
   setHydrated: (value: boolean) => void;
   setRole: (role: Role) => void;
   setSelectedStudentId: (id: string) => void;
+  logout: () => void;
   addStudent: (student: Student) => void;
   updateStudent: (student: Student) => void;
   withdrawStudent: (id: string) => void;
@@ -60,6 +61,7 @@ export const useAppStore = create<AppState>()(
       setHydrated:(hydrated)=>set({hydrated}),
       setRole:(role)=>set({role}),
       setSelectedStudentId:(selectedStudentId)=>set({selectedStudentId}),
+      logout:()=>set({role:"owner",selectedStudentId:"STU-001"}),
       addStudent:(student)=>set(s=>({students:[student,...s.students]})),
       updateStudent:(student)=>set(s=>({students:s.students.map(x=>x.id===student.id?student:x)})),
       withdrawStudent:(id)=>set(s=>({

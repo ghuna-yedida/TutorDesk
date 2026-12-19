@@ -24,3 +24,15 @@ The application shell waits for Zustand rehydration before rendering role-specif
 
 ## Vercel
 Run `npm run build` before deployment and import the repository into Vercel.
+
+## Design system
+- Theme semantics are centralized in `src/app/globals.css`.
+- Use `var(--background)`, `var(--surface)`, `var(--text-primary)`, `var(--text-secondary)`, `var(--border)`, status, chart, shadow and radius tokens instead of theme-specific hex values.
+- Theme choice is persisted as `tutordesk-theme`; supported values are `light` and `dark`.
+- The initial theme script in `src/app/layout.tsx` prevents a light/dark flash and follows system preference when no saved preference exists.
+- Use existing `.card`, `.btn-primary`, `.btn-secondary`, `.field`, `.badge`, `.table-wrap`, `.table`, `.page-heading`, `.metric-grid` and `.content-grid` patterns.
+- Navy is the dominant brand surface and text colour. Use `--gold` or `--gold-soft` only for selected, premium or highlighted states.
+- Use `.btn-primary` for standard navy actions and `.btn-premium` for selective champagne-gold CTAs.
+- Interactive dashboard and route pages use normal Next.js client navigation; Cache Components is disabled in `next.config.ts` for reliable Zustand client workflows.
+- Use shared heading, paragraph and semantic text tokens for consistent typography and avoid inline text/background combinations.
+- Keep new components responsive and use semantic status text in addition to status colours.
