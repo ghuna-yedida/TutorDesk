@@ -24,3 +24,11 @@ The application shell waits for Zustand rehydration before rendering role-specif
 
 ## Vercel
 Run `npm run build` before deployment and import the repository into Vercel.
+
+## Quality workflow
+
+Use the reusable `.github/skills/tutordesk-quality-testing/SKILL.md` workflow for implementation and regression work. Run targeted Vitest coverage before Playwright, then lint, typecheck and build.
+
+## Visual system
+
+The global glass surfaces and light/dark semantic colors are defined in `src/app/globals.css`. The shell in `src/components/AppShell.tsx` provides role-aware navigation, searchable workspace items and persisted theme switching. Dashboard analytics are calculated from the Zustand store; avoid static sample values when adding charts.

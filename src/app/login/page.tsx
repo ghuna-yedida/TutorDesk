@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useAppStore } from "@/stores/app-store";
 import { GraduationCap, ShieldCheck, UserRound, Users } from "lucide-react";
+import { ThemeToggle, useTheme } from "@/components/ThemeProvider";
 
 const roles = [
   { role: "owner" as const, title: "Continue as Owner", sub: "Full organisation access", icon: ShieldCheck },
@@ -14,10 +15,12 @@ const roles = [
 export default function Login() {
   const setRole = useAppStore((state) => state.setRole);
   const router = useRouter();
+  const {theme,toggleTheme}=useTheme();
 
   return (
-    <main style={{ minHeight: "100vh", display: "grid", gridTemplateColumns: "1fr 1fr", background: "#fff" }}>
-      <section style={{ background: "#171B2C", color: "white", padding: "6vw", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+    <main className="login-page">
+      <div className="login-theme-toggle"><ThemeToggle theme={theme} onToggle={toggleTheme}/></div>
+      <section className="login-hero" style={{ background: "#171B2C", padding: "6vw", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <div style={{ width: 38, height: 38, borderRadius: 11, background: "#6D5DFB", display: "grid", placeItems: "center", fontWeight: 900 }}>T</div>
           <b style={{ fontSize: 20 }}>TutorDesk</b>

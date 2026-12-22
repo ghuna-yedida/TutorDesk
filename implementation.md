@@ -30,7 +30,8 @@ TutorDesk is a frontend-only tuition centre management SaaS demonstration built 
 | Announcements | Completed |
 | Reports | Completed |
 | Settings and reset | Completed |
-| Documentation | In Progress |
+| Premium glass design system | Completed |
+| Documentation | Completed |
 | Full regression tests | Completed |
 
 ## Feature checklist
@@ -48,6 +49,8 @@ TutorDesk is a frontend-only tuition centre management SaaS demonstration built 
 - [x] Announcements
 - [x] CSV report export
 - [x] Confirmed demo reset
+- [x] Responsive glass application shell and searchable header
+- [x] Data-derived owner dashboard analytics
 
 ## Known limitations
 - Demonstration role switching is not authentication.
@@ -58,9 +61,15 @@ TutorDesk is a frontend-only tuition centre management SaaS demonstration built 
 ## Technical debt
 - Expand mark-entry and receipt detail flows.
 - Add deeper edit/drawer flows for guardians and tutors.
-- Add automated end-to-end tests.
 
 ## Next tasks
-1. Run lint and production build.
-2. Complete remaining documentation.
-3. Perform browser smoke testing.
+1. Maintain visual and functional regression coverage as features expand.
+
+## Testing implementation
+- Vitest unit and integration coverage is configured.
+- React Testing Library and jsdom are available.
+- Playwright Chromium, Firefox and WebKit projects are configured.
+- Reusable TutorDesk QA guidance is under `.github/skills/tutordesk-quality-testing/`.
+- Centralized light/dark typography tokens and persisted theme switching are implemented.
+- Premium glass surfaces, ambient navy background and Geist Sans have been applied across the application shell and feature cards.
+- Owner dashboard cards and visualizations derive from classes, enrolments, payments, attendance, students and examination results.
