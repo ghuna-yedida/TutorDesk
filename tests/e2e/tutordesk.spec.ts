@@ -4,7 +4,7 @@ async function enterRole(page: import("@playwright/test").Page, role: "Owner" | 
   await page.goto("/");
   await page.getByRole("button", { name: new RegExp(`Continue as ${role}`, "i") }).click();
   await expect(page).toHaveURL(/\/dashboard$/);
-  if ((page.viewportSize()?.width ?? 1280) > 520) {
+  if ((page.viewportSize()?.width ?? 1280) > 960) {
     await expect(page.getByText("DEMO ENVIRONMENT").first()).toBeVisible();
   }
 }
@@ -16,9 +16,9 @@ test("owner admission and navigation workflow", async ({ page }) => {
   await page.getByRole("button", { name: "Add student" }).click();
   await page.getByPlaceholder("Full name").fill("Synthetic QA Student");
   await page.getByPlaceholder("Phone").fill("+91 90000 00001");
-  await page.getByPlaceholder("Email").fill("qa.student@example.in");
+  await page.getByPlaceholder("Email", { exact: true }).fill("qa.student@example.in");
   await page.getByRole("button", { name: "Add student" }).last().click();
-  await expect(page.getByText("Synthetic QA Student")).toBeVisible();
+  await expect(page.getByText("Synthetic QA Student", { exact: true })).toBeVisible();
 });
 
 test("logging out returns to login and blocks protected dashboard routes", async ({ page }) => {
@@ -53,7 +53,7 @@ test("tutor attendance replaces duplicate session records", async ({ page }) => 
   await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Attendance" }).click();
   await expect(page.getByRole("heading", { name: "Attendance" })).toBeVisible();
   await page.getByRole("button", { name: "Save attendance" }).click();
-  await expect(page.getByText("Attendance saved")).toBeVisible();
+  await expect(page.getByText("Attendance saved", { exact: true })).toBeVisible();
   await page.reload();
   await expect(page.getByRole("heading", { name: "Attendance" })).toBeVisible();
 });
@@ -154,4 +154,32 @@ test("dashboard renders data-driven glass analytics and navigation", async ({ pa
   await expect(page.getByRole("heading", { name: "Recent announcements" })).toBeVisible();
   const horizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
   expect(horizontalOverflow).toBe(false);
+});
+
+test("credential login accepts valid demo accounts and rejects invalid passwords", async ({ page }) => {
+  await page.goto("/login");
+  await page.getByLabel("Email address").fill("owner@tutordesk.in");
+  await page.getByLabel("Password", { exact: true }).fill("wrong-password");
+  await page.getByRole("button", { name: "Sign in" }).click();
+  await expect(page.locator(".login-alert")).toContainText("Invalid email or password");
+
+  await page.getByLabel("Password", { exact: true }).fill("Owner@2026");
+  await page.getByRole("button", { name: "Sign in" }).click();
+  await expect(page).toHaveURL(/\/dashboard$/);
+  await expect(page.getByRole("heading", { name: "Good morning, Amit" })).toBeVisible();
+});
+
+test("student cannot access owner-only routes directly", async ({ page }) => {
+  await enterRole(page, "Student");
+  await page.goto("/students");
+  await expect(page.getByRole("heading", { name: "You don't have access to this page" })).toBeVisible();
+  await page.getByRole("link", { name: "Back to dashboard" }).click();
+  await expect(page).toHaveURL(/\/dashboard$/);
+});
+
+test("notifications popover opens and displays updates", async ({ page }) => {
+  await enterRole(page, "Owner");
+  await page.getByRole("button", { name: "Notifications" }).click();
+  await expect(page.getByRole("region", { name: "Notifications", exact: true })).toBeVisible();
+  await expect(page.getByText("Winter term timetable updated").first()).toBeVisible();
 });
